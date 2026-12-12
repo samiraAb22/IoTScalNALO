@@ -1,0 +1,149 @@
+{
+  "_comment": "IoTScal-NALO parameters. Values and their origin follow Table 'Parameters of NALO' of the paper.",
+  "score": {
+    "_comment": "Eq. (1): L_j = w_c (k1 RTT_norm + k2 (1-S_j) + k3 UTIL_norm + k4 RAM_norm), scaled to 0-100.",
+    "k_latency": 0.35,
+    "k_loss": 0.2,
+    "k_util": 0.35,
+    "k_ram": 0.1,
+    "rtt_max_ms": 1000.0,
+    "ram_max_pct": 100.0,
+    "utilization_source": "max",
+    "_utilization_source_values": "cpu | rho | max  (cpu = measured CPU of the node, rho = Lambda_j/mu_j, max = the larger of the two)",
+    "class_weight": {
+      "ehealth": 1.0,
+      "industry": 1.0,
+      "transport": 1.0
+    },
+    "_rtt_max_comment": "Response time at which the latency term saturates. IoTScal-CoM used a platform bound of 4000 ms, but with class deadlines of 100-300 ms a CSE answering in 1000 ms is already fully saturated; with 4000 ms the score reacts far too late. Listed in the sensitivity study."
+  },
+  "control": {
+    "step_s": 0.5,
+    "summary_period_s": 1.0,
+    "missed_summaries_down": 3,
+    "reserve_resolution_s": 0.1,
+    "reserve_wait_s": 0.25,
+    "lease_s": 3.0,
+    "renew_fraction": 0.5,
+    "_reserve_comment": "The reservation window is resolved every 0.1 s so that two rounds of Reserve/Grant fit inside one 0.5 s control step."
+  },
+  "decision": {
+    "u_target": 0.7,
+    "theta": 0.8,
+    "score_start": 50.0,
+    "score_stop": 30.0,
+    "stop_steps": 4,
+    "alpha": 0.5,
+    "candidate_max_score": 60.0,
+    "gamma_prime": 0.1,
+    "candidates_per_class": 2,
+    "min_share_rate": 0.05,
+    "lam_alpha": 0.5,
+    "_lam_alpha_comment": "Smoothing of the measured demand lambda_i^c; one step of 0.5 s is short and the arrivals are random."
+  },
+  "classes": {
+    "_comment": "Table 'Traffic classes'. sla_ms = time limit, share = fraction of the requests, arrivals = poisson | periodic.",
+    "ehealth": {
+      "share": 0.5,
+      "sla_ms": 100,
+      "arrivals": "poisson",
+      "payload_bytes": 512,
+      "priority": 0
+    },
+    "industry": {
+      "share": 0.3,
+      "sla_ms": 200,
+      "arrivals": "periodic",
+      "payload_bytes": 128,
+      "priority": 1
+    },
+    "transport": {
+      "share": 0.2,
+      "sla_ms": 300,
+      "arrivals": "poisson",
+      "payload_bytes": 512,
+      "priority": 2
+    }
+  },
+  "traffic": {
+    "request_timeout_s": 10.0,
+    "load_levels": [
+      0.5,
+      0.8,
+      1.0,
+      1.3,
+      2.0
+    ],
+    "background_rho": 0.5
+  },
+  "network": {
+    "added_delay_ms": 0,
+    "delay_matrix_ms": null,
+    "_delay_matrix_comment": "null = all pairs use added_delay_ms. Otherwise a NxN matrix of per-pair delays in ms."
+  },
+  "cse": {
+    "backend": "sim",
+    "_backend_values": "sim | acme",
+    "capacity_req_s": 20.0,
+    "sim_servers": 1,
+    "sim_service_cv": 0.5,
+    "sim_queue_max": 2000,
+    "acme": {
+      "origin": "Cmyself",
+      "rvi": "3",
+      "container": "nalo_traffic",
+      "http_timeout_s": 10.0,
+      "ae": "TempSensor",
+      "ae_api": "Norg.example.tempsensor",
+      "create_origin": "admin:admin",
+      "containers_per_class": true,
+      "container_mni": 200,
+      "_layout_comment": "Same resource tree as the reference implementation: one AE created with admin:admin, then one container per traffic class, contentInstances posted with Cmyself."
+    },
+    "_sim_comment": "One service centre of capacity mu req/s: a measured capacity of 20 req/s means a request uses 1/20 s of the CSE, so the response time cannot be far below 50 ms. cv=0.5 reproduces the SLA shares of the previous work: about 78/60/32/6/3 % for rho=0.5/0.8/1.0/1.3/2.0."
+  },
+  "transport_layer": {
+    "mode": "http",
+    "_mode_values": "http = own HTTP interface of the LCM | onem2m = messages carried as contentInstances in the CSE"
+  },
+  "run": {
+    "duration_s": 80.0,
+    "warmup_s": 5.0,
+    "repetitions": 8
+  },
+  "iotscal_com": {
+    "_comment": "Algorithm 1 of IoTScal-CoM, ported from the reference implementation vm1_sla_with_collaboration.py so that the baseline is the published algorithm and not a reconstruction from the text.",
+    "rtt_window": 5,
+    "rtt_overload_ms": 4000,
+    "loss_overload": 0.3,
+    "verify_cpu_max": 70.0,
+    "verify_ram_max": 80.0,
+    "verify_rtt_max_ms": 3000,
+    "redirect_levels": [
+      [
+        5000,
+        "LOW",
+        0.25
+      ],
+      [
+        6000,
+        "MEDIUM",
+        0.5
+      ],
+      [
+        null,
+        "HIGH",
+        0.75
+      ]
+    ],
+    "queue": {
+      "max_len": 5000,
+      "max_wait_s": 10.0,
+      "drain_rate": 50.0
+    }
+  },
+  "iotscal_alo": {
+    "_comment": "IoTScal-ALO: the same load score and the same local need as NALO, a single destination chosen on the score alone, bounded by the free capacity of that destination, and the least urgent requests refused when nothing can take them. No distance, no deadline per class, no reservation.",
+    "respect_theta": true
+  }
+}

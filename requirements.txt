@@ -1,0 +1,36 @@
+# IoTScal-NALO - the exact Python environment in which the campaign of the
+# paper was run, on the HPC cluster of Cadi Ayyad University, under Python
+# 3.13.9.
+#
+#     python3 -m venv venv && source venv/bin/activate
+#     pip install -r requirements.txt
+#
+# The implementation imports numpy, scipy, pandas, matplotlib, psutil and
+# requests; the other entries are their dependencies, pinned so that the
+# environment can be rebuilt as it was.
+#
+# The oneM2M CSE used by the `acme` backend, the ACME oneM2M CSE, is a separate
+# project and is not installed by this file. The capacity of 20 req/s on which
+# the campaign is calibrated was measured on its version 2025.11. Install it
+# from https://github.com/ankraft/ACME-oneM2M-CSE and point the ACME_DIR
+# environment variable at it (see README, Running on the cluster).
+
+certifi==2026.10.23
+charset-normalizer==3.5.2
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.68.0
+idna==3.20
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.5
+packaging==26.3
+pandas==3.1.1
+pillow==13.0.0
+psutil==7.2.2
+pyparsing==3.3.3
+python-dateutil==4.0.0
+requests==2.34.2
+scipy==1.18.1
+tzdata==2026.6
+urllib3==2.8.0

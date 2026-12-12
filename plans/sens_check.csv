@@ -1,0 +1,17 @@
+run_id,campaign,scenario,n,level,delay_ms,delay_profile,approach,seed,duration_s,island_size,hotspots,neighbors,overrides
+SENS_S1_N4_r2.0_d20_nalo_s2_gamma_prime0.2,SENS,S1,4,2.0,20,ring,nalo,2,22.0,4,2,0,gamma_prime=0.2
+SENS_S1_N4_r2.0_d20_nalo_s2_lease_s1,SENS,S1,4,2.0,20,ring,nalo,2,22.0,4,2,0,lease_s=1
+SENS_S1_N4_r2.0_d20_nalo_s2_gamma_prime0.1,SENS,S1,4,2.0,20,ring,nalo,2,22.0,4,2,0,gamma_prime=0.1
+SENS_S1_N4_r2.0_d20_nalo_s1_gamma_prime0.2,SENS,S1,4,2.0,20,ring,nalo,1,22.0,4,2,0,gamma_prime=0.2
+SENS_S1_N4_r2.0_d20_nalo_s1_check_sla0,SENS,S1,4,2.0,20,ring,nalo,1,22.0,4,2,0,check_sla=0
+SENS_S1_N4_r2.0_d20_nalo_s1_lease_s3,SENS,S1,4,2.0,20,ring,nalo,1,22.0,4,2,0,lease_s=3
+SENS_S1_N4_r2.0_d20_nalo_s1_lease_s6,SENS,S1,4,2.0,20,ring,nalo,1,22.0,4,2,0,lease_s=6
+SENS_S1_N4_r2.0_d20_nalo_s1_lease_s1,SENS,S1,4,2.0,20,ring,nalo,1,22.0,4,2,0,lease_s=1
+SENS_S1_N4_r2.0_d20_nalo_s2_gamma_prime0.0,SENS,S1,4,2.0,20,ring,nalo,2,22.0,4,2,0,gamma_prime=0.0
+SENS_S1_N4_r2.0_d20_nalo_s1_gamma_prime0.05,SENS,S1,4,2.0,20,ring,nalo,1,22.0,4,2,0,gamma_prime=0.05
+SENS_S1_N4_r2.0_d20_nalo_s2_lease_s6,SENS,S1,4,2.0,20,ring,nalo,2,22.0,4,2,0,lease_s=6
+SENS_S1_N4_r2.0_d20_nalo_s2_check_sla0,SENS,S1,4,2.0,20,ring,nalo,2,22.0,4,2,0,check_sla=0
+SENS_S1_N4_r2.0_d20_nalo_s1_gamma_prime0.1,SENS,S1,4,2.0,20,ring,nalo,1,22.0,4,2,0,gamma_prime=0.1
+SENS_S1_N4_r2.0_d20_nalo_s2_lease_s3,SENS,S1,4,2.0,20,ring,nalo,2,22.0,4,2,0,lease_s=3
+SENS_S1_N4_r2.0_d20_nalo_s1_gamma_prime0.0,SENS,S1,4,2.0,20,ring,nalo,1,22.0,4,2,0,gamma_prime=0.0
+SENS_S1_N4_r2.0_d20_nalo_s2_gamma_prime0.05,SENS,S1,4,2.0,20,ring,nalo,2,22.0,4,2,0,gamma_prime=0.05

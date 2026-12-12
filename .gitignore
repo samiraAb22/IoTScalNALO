@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv*/
+
+# Raw campaign output: 530 MB over about 5800 files for the campaign of the
+# paper. It is archived on Zenodo with a DOI (see README, Data availability)
+# instead of being committed here. The computed tables, figures and summaries
+# are in analysis/ and are small enough to version.
+results/
+
+# Controller and ACME run logs: they hold absolute paths of the cluster account
+# that ran the campaign.
+logs/
+
+# Archives and scratch
+*.tgz
+*.tar.gz
+*.zip
+*.rar
+.DS_Store

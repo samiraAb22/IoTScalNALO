@@ -1,0 +1,9 @@
+,Decision time (%),CPU (%),Time per step (ms)
+knowledge,0.0 ± 0.0,0.0 ± 0.0,0.000 ± 0.000
+monitor,40.1 ± 12.9,57.9 ± 9.7,4.110 ± 0.379
+neighbor_table,0.2 ± 0.1,0.3 ± 0.1,0.020 ± 0.000
+planner,0.2 ± 0.0,0.3 ± 0.0,0.026 ± 0.003
+redirection,0.1 ± 0.1,0.2 ± 0.0,0.013 ± 0.000
+reservation,59.1 ± 13.1,41.2 ± 9.9,11.860 ± 3.381
+score,0.2 ± 0.1,0.2 ± 0.1,0.016 ± 0.000
+shared in NALO-M (four parts),59.7 ± 12.9,42.0 ± 9.7,-

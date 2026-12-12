@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: If you use this software, please cite both the software and the paper.
+title: "IoTScal-NALO: implementation"
+abstract: >-
+  Implementation of IoTScal-NALO, a collaborative and adaptive load
+  orchestration mechanism for N oneM2M systems, with the campaign that produced
+  the evaluation of the paper.
+type: software
+authors:
+  - family-names: Abourriche
+    given-names: Samira
+    email: s.abourriche.ced@uca.ac.ma
+    affiliation: >-
+      Cadi Ayyad University, UCA, Higher School of Technology, LAPSSII, Safi,
+      Morocco
+    orcid: "https://orcid.org/0009-0008-3448-0475"
+  - family-names: Zyane
+    given-names: Abdellah
+    affiliation: >-
+      Cadi Ayyad University, UCA, Higher School of Technology, LAPSSII, Safi,
+      Morocco
+    orcid: "https://orcid.org/0000-0003-0352-876X"
+  - family-names: Ghammaz
+    given-names: Abdelilah
+    affiliation: >-
+      Cadi Ayyad University, UCA, Faculty of Sciences and Techniques Marrakech,
+      L.S.E.E.T Laboratory, Marrakech, Morocco
+    orcid: "https://orcid.org/0009-0002-8327-3815"
+license: MIT
+keywords:
+  - oneM2M
+  - Internet of Things
+  - load orchestration
+  - MAPE-K
+  - decentralized self-adaptive systems
+preferred-citation:
+  type: article
+  title: >-
+    IoTScal-NALO: Collaborative and Adaptive Load Orchestration within
+    Multi-oneM2M Environments
+  authors:
+    - family-names: Abourriche
+      given-names: Samira
+    - family-names: Zyane
+      given-names: Abdellah
+    - family-names: Ghammaz
+      given-names: Abdelilah
+  journal: International Journal of Communication Systems
+  year: 2026

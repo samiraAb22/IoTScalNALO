@@ -1,0 +1,12 @@
+#!/bin/bash
+# Submit every part of the campaign. Each part asks for exactly the
+# nodes its runs need. Rerun this script to continue after a time limit:
+# a run that already has its run.json is skipped.
+set -u
+
+sbatch --nodes=2 --time=24:00:00 slurm/testbed.slurm plans/by_n/full_N2.csv results/full_acme 0 2
+sbatch --nodes=2 --time=24:00:00 slurm/testbed.slurm plans/by_n/full_N2.csv results/full_acme 1 2
+sbatch --nodes=4 --time=24:00:00 slurm/testbed.slurm plans/by_n/full_N4.csv results/full_acme 0 2
+sbatch --nodes=4 --time=24:00:00 slurm/testbed.slurm plans/by_n/full_N4.csv results/full_acme 1 2
+sbatch --nodes=8 --time=24:00:00 slurm/testbed.slurm plans/by_n/full_N8.csv results/full_acme 0 2
+sbatch --nodes=8 --time=24:00:00 slurm/testbed.slurm plans/by_n/full_N8.csv results/full_acme 1 2

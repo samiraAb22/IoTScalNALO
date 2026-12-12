@@ -1,0 +1,117 @@
+% NALO against the two systems it builds on, scenario S1
+\toprule
+ & N=2 SLA share (%) & N=2 answered (%) & N=2 e-health (%) & N=2 overloaded CSE (%) & N=2 p95 response (ms) & N=4 SLA share (%) & N=4 answered (%) & N=4 e-health (%) & N=4 overloaded CSE (%) & N=4 p95 response (ms) & N=8 SLA share (%) & N=8 answered (%) & N=8 e-health (%) & N=8 overloaded CSE (%) & N=8 p95 response (ms) \\
+\midrule
+No collaboration & 41.5 ± 16.9 & 92.0 ± 9.3 & 33.3 ± 11.0 & 20.5 ± 23.7 & 5294 ± 3228 & 58.2 ± 11.4 & 94.4 ± 6.5 & 49.0 ± 7.9 & 20.6 ± 23.7 & 5250 ± 3243 & 69.3 ± 7.2 & 96.2 ± 4.5 & 57.9 ± 5.4 & 20.7 ± 23.9 & 5166 ± 3223 \\
+IoTScal-CoM & 34.1 ± 22.2 & 99.5 ± 1.1 & 25.9 ± 16.4 & 22.2 ± 22.8 & 5265 ± 3365 & 52.0 ± 15.9 & 99.7 ± 0.7 & 42.9 ± 12.1 & 22.5 ± 22.6 & 4945 ± 3090 & 65.1 ± 10.5 & 99.8 ± 0.5 & 53.9 ± 8.5 & 22.6 ± 22.7 & 4736 ± 2948 \\
+IoTScal-ALO & 45.1 ± 15.9 & 84.2 ± 11.8 & 36.9 ± 9.8 & 35.4 ± 16.1 & 800 ± 351 & 59.8 ± 12.1 & 90.5 ± 8.1 & 49.6 ± 8.8 & 39.6 ± 15.4 & 616 ± 313 & 70.5 ± 7.5 & 94.7 ± 4.9 & 58.7 ± 5.5 & 41.2 ± 13.5 & 492 ± 256 \\
+NALO & 48.2 ± 14.6 & 81.6 ± 13.4 & 37.2 ± 9.8 & 36.1 ± 16.4 & 718 ± 330 & 62.5 ± 11.4 & 92.8 ± 6.7 & 49.7 ± 8.6 & 44.5 ± 14.5 & 680 ± 396 & 71.5 ± 6.8 & 98.0 ± 2.4 & 57.5 ± 6.1 & 45.9 ± 10.0 & 591 ± 268 \\
+\botrule
+
+% RQ1, S1 with N=2: share of requests within their SLA (%)
+\toprule
+ & 0.8 & 1.3 & 2.0 \\
+\midrule
+No collaboration & 70.6 ± 4.8 & 27.6 ± 5.3 & 26.1 ± 4.3 \\
+IoTScal-CoM & 70.8 ± 5.0 & 25.3 ± 7.4 & 6.1 ± 6.8 \\
+IoTScal-ALO & 70.7 ± 5.4 & 40.3 ± 14.4 & 24.4 ± 6.4 \\
+Central ALO & 70.8 ± 5.1 & 27.5 ± 7.7 & 12.7 ± 8.2 \\
+Random & 70.8 ± 5.0 & 25.3 ± 25.5 & 13.5 ± 12.0 \\
+Round-robin & 70.6 ± 5.4 & 26.2 ± 23.7 & 10.6 ± 9.3 \\
+Power of two & 70.8 ± 5.0 & 26.0 ± 23.2 & 10.6 ± 9.3 \\
+NALO without reservation & 70.7 ± 5.3 & 44.2 ± 13.8 & 26.3 ± 2.8 \\
+NALO & 70.9 ± 4.7 & 45.4 ± 17.0 & 28.2 ± 7.2 \\
+\botrule
+
+% RQ1, S1 with N=2: SLA share of the overloaded CSE (%)
+\toprule
+ & 0.8 & 1.3 & 2.0 \\
+\midrule
+No collaboration & 61.5 ± 4.9 & 0.0 ± 0.0 & 0.0 ± 0.0 \\
+IoTScal-CoM & 61.8 ± 5.0 & 3.4 ± 3.7 & 1.4 ± 3.0 \\
+IoTScal-ALO & 61.6 ± 4.9 & 29.5 ± 15.9 & 15.1 ± 2.1 \\
+Central ALO & 61.8 ± 5.0 & 30.0 ± 1.6 & 15.4 ± 10.2 \\
+Random & 61.8 ± 5.0 & 29.2 ± 19.0 & 16.5 ± 14.2 \\
+Round-robin & 61.5 ± 5.5 & 30.8 ± 19.1 & 13.0 ± 11.0 \\
+Power of two & 61.8 ± 5.0 & 30.5 ± 18.8 & 13.0 ± 11.0 \\
+NALO without reservation & 61.6 ± 5.1 & 34.5 ± 16.8 & 16.7 ± 5.5 \\
+NALO & 62.0 ± 4.5 & 31.5 ± 22.3 & 14.7 ± 9.5 \\
+\botrule
+
+% RQ2, S1 at rho=1.3: SLA share (%) and decision time (ms)
+\toprule
+ & 2 SLA% & 4 SLA% & 8 SLA% & 2 ms & 4 ms & 8 ms & hot N=2 & hot N=4 & hot N=8 \\
+\midrule
+No collaboration & 27.6 ± 5.3 & 49.4 ± 3.2 & 64.2 ± 1.0 & 0.60 ± 0.74 & 1.43 ± 1.12 & 2.79 ± 1.16 & 0.0 ± 0.0 & 0.0 ± 0.0 & 0.0 ± 0.0 \\
+IoTScal-CoM & 25.3 ± 7.4 & 47.3 ± 4.4 & 63.1 ± 3.2 & 0.75 ± 0.80 & 1.21 ± 1.04 & 2.85 ± 0.45 & 3.4 ± 3.7 & 3.3 ± 3.5 & 3.4 ± 3.8 \\
+IoTScal-ALO & 40.3 ± 14.4 & 58.0 ± 24.4 & 70.6 ± 8.2 & 0.48 ± 0.24 & 1.03 ± 0.55 & 2.71 ± 1.02 & 29.5 ± 15.9 & 37.7 ± 37.2 & 40.8 ± 20.1 \\
+Central ALO & 27.5 ± 7.7 & 54.7 ± 8.2 & 69.4 ± 8.6 & 0.43 ± 0.10 & 1.26 ± 0.31 & 2.43 ± 1.78 & 30.0 ± 1.6 & 40.8 ± 1.9 & 41.1 ± 13.6 \\
+Random & 25.3 ± 25.5 & 63.3 ± 10.7 & 74.7 ± 14.2 & 0.57 ± 0.17 & 1.20 ± 0.92 & 2.61 ± 0.45 & 29.2 ± 19.0 & 51.5 ± 1.6 & 54.0 ± 31.9 \\
+Round-robin & 26.2 ± 23.7 & 63.2 ± 15.1 & 74.2 ± 11.5 & 0.53 ± 0.61 & 1.09 ± 0.36 & 2.68 ± 1.04 & 30.8 ± 19.1 & 50.0 ± 26.9 & 54.0 ± 26.2 \\
+Power of two & 26.0 ± 23.2 & 59.1 ± 17.4 & 73.2 ± 10.9 & 0.77 ± 0.48 & 1.06 ± 0.58 & 2.88 ± 0.51 & 30.5 ± 18.8 & 44.5 ± 26.3 & 48.5 ± 30.3 \\
+NALO without reservation & 44.2 ± 13.8 & 63.4 ± 19.2 & 72.9 ± 10.7 & 0.74 ± 1.00 & 1.13 ± 0.82 & 2.59 ± 0.58 & 34.5 ± 16.8 & 48.5 ± 28.7 & 54.2 ± 26.4 \\
+NALO & 45.4 ± 17.0 & 65.8 ± 4.3 & 71.7 ± 6.2 & 13.91 ± 3.66 & 23.59 ± 2.93 & 16.71 ± 5.73 & 31.5 ± 22.3 & 51.9 ± 5.3 & 43.7 ± 18.5 \\
+\botrule
+
+% RQ3, S2: peak utilization of a helping CSE and SLA share of its own traffic
+\toprule
+ & helper_rho_peak & helper_over_theta_pct & sla_pct_helper & sla_pct \\
+\midrule
+IoTScal-ALO & 1.84 ± 0.85 & 33.8 ± 7.3 & 45.6 ± 1.1 & 31.8 ± 12.2 \\
+Central ALO & 2.52 ± 0.12 & 35.8 ± 2.1 & 21.5 ± 10.2 & 17.7 ± 9.7 \\
+Power of two & 1.66 ± 0.20 & 51.5 ± 22.8 & 33.3 ± 16.1 & 25.2 ± 15.5 \\
+NALO without reservation & 1.76 ± 0.65 & 43.1 ± 4.2 & 36.6 ± 5.2 & 32.6 ± 3.0 \\
+NALO & 1.08 ± 0.20 & 21.1 ± 18.0 & 68.1 ± 15.7 & 44.2 ± 9.1 \\
+\botrule
+
+% RQ4: SLA share of each class against the added delay
+\toprule
+ & ehealth @0ms & industry @0ms & transport @0ms & ehealth @5ms & industry @5ms & transport @5ms & ehealth @20ms & industry @20ms & transport @20ms & ehealth @50ms & industry @50ms & transport @50ms \\
+\midrule
+Central ALO & 41.8 ± 6.1 & 71.2 ± 3.6 & 80.7 ± 11.1 & 39.7 ± 6.3 & 70.7 ± 10.1 & 81.0 ± 12.1 & 37.7 ± 9.3 & 66.6 ± 4.8 & 77.7 ± 4.6 & 37.1 ± 12.3 & 63.3 ± 7.6 & 75.1 ± 4.7 \\
+IoTScal-ALO & 44.2 ± 16.1 & 73.1 ± 18.8 & 69.8 ± 21.1 & 46.9 ± 19.6 & 72.5 ± 29.9 & 63.6 ± 10.7 & 44.9 ± 17.8 & 71.4 ± 24.1 & 66.4 ± 18.3 & 42.3 ± 21.2 & 67.0 ± 24.1 & 64.2 ± 7.1 \\
+IoTScal-CoM & 40.9 ± 1.2 & 54.6 ± 5.7 & 55.7 ± 14.7 & 40.6 ± 1.1 & 54.0 ± 5.0 & 55.6 ± 13.9 & 40.4 ± 1.5 & 54.2 ± 6.1 & 55.1 ± 15.2 & 39.5 ± 1.1 & 52.6 ± 5.1 & 54.7 ± 12.4 \\
+NALO & 48.8 ± 9.1 & 79.8 ± 18.7 & 79.5 ± 14.9 & 48.2 ± 8.8 & 82.5 ± 9.1 & 83.4 ± 1.7 & 46.9 ± 5.0 & 80.3 ± 1.3 & 80.6 ± 1.5 & 43.4 ± 12.4 & 73.1 ± 27.5 & 81.1 ± 11.8 \\
+\botrule
+
+% RQ5: recovery time after a failure (s)
+\toprule
+ & S5 & S6 \\
+\midrule
+Central ALO & 6.66 ± 0.00 (33% of runs) & 2.66 ± 4.96 \\
+IoTScal-ALO & 6.67 ± 0.00 (33% of runs) & 8.01 ± 10.34 \\
+NALO & 4.68 ± 0.00 (33% of runs) & 7.67 ± 63.55 (67% of runs) \\
+\botrule
+
+% RQ6: cost and stability of NALO (mean per Local Collaboration Manager)
+\toprule
+ & 2 & 4 & 8 \\
+\midrule
+Control messages per second & 3.05 ± 1.19 & 6.56 ± 2.00 & 9.71 ± 1.59 \\
+Decision time per step (ms) & 8.91 ± 4.97 & 17.02 ± 9.31 & 12.92 ± 6.00 \\
+State changes per minute & 5.17 ± 4.28 & 3.87 ± 3.07 & 1.76 ± 1.04 \\
+CPU of the node (%) & 6.6 ± 2.2 & 10.1 ± 3.7 & 10.5 ± 2.7 \\
+\botrule
+
+% Share of each part of the Local Collaboration Manager
+\toprule
+ & Decision time (%) & CPU (%) & Time per step (ms) \\
+\midrule
+knowledge & 0.0 ± 0.0 & 0.0 ± 0.0 & 0.000 ± 0.000 \\
+monitor & 45.1 ± 31.0 & 58.5 ± 23.3 & 3.041 ± 0.441 \\
+neighbor_table & 0.2 ± 0.2 & 0.2 ± 0.1 & 0.012 ± 0.000 \\
+planner & 0.2 ± 0.1 & 0.2 ± 0.0 & 0.015 ± 0.004 \\
+redirection & 0.1 ± 0.1 & 0.1 ± 0.1 & 0.007 ± 0.000 \\
+reservation & 54.3 ± 31.4 & 40.7 ± 23.6 & 9.799 ± 5.838 \\
+score & 0.1 ± 0.1 & 0.2 ± 0.1 & 0.008 ± 0.000 \\
+shared in NALO-M (four parts) & 54.8 ± 31.1 & 41.4 ± 23.4 & - \\
+\botrule
+
+% RQ7: NALO-D against NALO-M
+\toprule
+ & N=4 sla_pct & N=4 decision_ms_mean & N=4 messages_per_s & N=4 cpu_mean_pct & N=8 sla_pct & N=8 decision_ms_mean & N=8 messages_per_s & N=8 cpu_mean_pct \\
+\midrule
+NALO & 64.12 ± 6.19 & 22.50 ± 7.46 & 8.66 ± 1.01 & 10.97 ± 8.10 & 73.27 ± 13.10 & 16.04 ± 6.31 & 11.07 ± 1.53 & 10.41 ± 1.17 \\
+NALO-M & 61.69 ± 3.14 & 1.24 ± 1.44 & 3.15 ± 0.00 & 10.13 ± 5.83 & 70.40 ± 3.76 & 3.07 ± 0.07 & 7.20 ± 0.28 & 8.94 ± 3.82 \\
+\botrule
+
