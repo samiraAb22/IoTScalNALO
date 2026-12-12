@@ -44,7 +44,7 @@ calibrated on the capacity measured with the ACME oneM2M CSE on the same nodes
 same eight seeds for every approach.
 
 Rebuild every table and figure of the paper from these logs with the code at
-<GitHub URL of the repository>:
+https://github.com/samiraAb22/IoTScalNALO:
 
     python3 -m campaign.analyze --results results_final --out analysis_final
 
